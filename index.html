@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>4th Class Power Engineer · Part B Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ================= BASE ================= */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg-0: #0a0c12;
+    --bg-1: #11141c;
+    --bg-2: #181c27;
+    --bg-3: #222736;
+    --line: #2a2f40;
+    --line-bright: #3a4159;
+    --text: #e8eaf0;
+    --text-2: #a4abbb;
+    --text-3: #6c7388;
+    --amber: #f5a524;
+    --amber-bright: #ffc14b;
+    --amber-soft: rgba(245, 165, 36, 0.12);
+    --steel: #6098c2;
+    --steel-soft: rgba(96, 152, 194, 0.12);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.13);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.13);
+    --warn: #facc15;
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    --display: "Bebas Neue", system-ui, sans-serif;
+    --body: "Manrope", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+  html, body {
+    background: var(--bg-0);
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+  }
+  body {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(245,165,36,0.06), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(96,152,194,0.06), transparent 60%),
+      linear-gradient(180deg, #0a0c12 0%, #0d1018 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  /* Blueprint grid overlay */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.018) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.018) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  #app { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+
+  /* ================= HEADER ================= */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 32px;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+  .brand-mark {
+    width: 42px; height: 42px;
+    flex-shrink: 0;
+    border: 1.5px solid var(--amber);
+    background: linear-gradient(135deg, var(--amber-soft), transparent);
+    display: grid; place-items: center;
+    color: var(--amber);
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    position: relative;
+  }
+  .brand-mark::after {
+    content: ""; position: absolute; inset: -4px; border: 1px dashed rgba(245,165,36,0.35); pointer-events: none;
+  }
+  .brand-text h1 {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .brand-text .sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .topbar-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    text-align: right;
+    letter-spacing: 0.08em;
+  }
+  .topbar-meta b { color: var(--text-2); font-weight: 500; }
+
+  /* ================= COMMON ================= */
+  .panel {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    padding: 28px;
+    position: relative;
+  }
+  .panel-corner::before, .panel-corner::after {
+    content: ""; position: absolute; width: 14px; height: 14px;
+    border: 1.5px solid var(--amber);
+  }
+  .panel-corner::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .panel-corner::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+  .stamp {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-3);
+    padding: 5px 10px;
+    border: 1px solid var(--line-bright);
+    background: var(--bg-2);
+  }
+  .stamp .dot { width: 6px; height: 6px; background: var(--amber); border-radius: 50%; }
+
+  .display-h {
+    font-family: var(--display);
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: var(--body);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 12px 18px;
+    border: 1px solid var(--line-bright);
+    background: var(--bg-2);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:hover { border-color: var(--amber); color: var(--amber); background: var(--bg-3); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn:disabled:hover { border-color: var(--line-bright); color: var(--text); background: var(--bg-2); }
+  .btn-primary {
+    background: var(--amber);
+    color: var(--bg-0);
+    border-color: var(--amber);
+  }
+  .btn-primary:hover { background: var(--amber-bright); border-color: var(--amber-bright); color: var(--bg-0); }
+  .btn-ghost { background: transparent; border-color: var(--line); }
+  .btn-danger:hover { border-color: var(--red); color: var(--red); }
+
+  /* ================= WELCOME ================= */
+  .hero {
+    padding: 44px 32px 36px;
+    margin-bottom: 22px;
+    border: 1px solid var(--line);
+    background:
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+    position: relative;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+  }
+  .hero-title em { font-style: normal; color: var(--amber); }
+  .hero-sub {
+    color: var(--text-2);
+    max-width: 580px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .hero-stats {
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .hero-stat { background: var(--bg-1); padding: 16px 18px; }
+  .hero-stat .v {
+    font-family: var(--display);
+    font-size: 32px;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .hero-stat .l {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .resume-banner {
+    margin-bottom: 22px;
+    padding: 16px 20px;
+    background: var(--amber-soft);
+    border: 1px solid var(--amber);
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    flex-wrap: wrap;
+  }
+  .resume-banner .info { font-size: 14px; }
+  .resume-banner .info b { color: var(--amber-bright); font-family: var(--display); font-size: 18px; letter-spacing: 0.05em; }
+
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin: 32px 0 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before { content: ""; width: 10px; height: 1px; background: var(--amber); }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .mode-card {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    padding: 22px 22px 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: left;
+    color: inherit;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+  }
+  .mode-card::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--amber); transform: scaleY(0); transform-origin: top; transition: transform 0.2s;
+  }
+  .mode-card:hover { border-color: var(--amber); background: var(--bg-2); }
+  .mode-card:hover::before { transform: scaleY(1); }
+  .mode-card.active { border-color: var(--amber); background: var(--bg-2); }
+  .mode-card.active::before { transform: scaleY(1); }
+  .mode-card .num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+  }
+  .mode-card .ttl {
+    font-family: var(--display);
+    font-size: 26px;
+    letter-spacing: 0.04em;
+    margin: 8px 0 6px;
+  }
+  .mode-card .desc { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+  .mode-card .meta {
+    margin-top: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .toggle-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .toggle-cell {
+    background: var(--bg-1);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .toggle-cell:hover { background: var(--bg-2); }
+  .toggle-cell.active { background: var(--bg-3); }
+  .toggle-cell .lbl {
+    font-family: var(--mono); font-size: 10px; color: var(--text-3);
+    letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 4px;
+  }
+  .toggle-cell.active .lbl { color: var(--amber); }
+  .toggle-cell .val {
+    font-family: var(--body); font-weight: 600; font-size: 15px; color: var(--text);
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 8px;
+  }
+  .topic-pick {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    padding: 12px 14px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    transition: all 0.12s;
+    user-select: none;
+  }
+  .topic-pick:hover { border-color: var(--line-bright); }
+  .topic-pick.on { border-color: var(--amber); background: var(--amber-soft); }
+  .topic-pick .name { font-size: 13px; font-weight: 500; }
+  .topic-pick .cnt { font-family: var(--mono); font-size: 11px; color: var(--text-3); letter-spacing: 0.1em; }
+  .topic-pick.on .cnt { color: var(--amber); }
+  .topic-actions { display: flex; gap: 8px; margin-top: 12px; }
+
+  .start-row {
+    margin-top: 28px;
+    display: flex; gap: 10px; flex-wrap: wrap;
+  }
+  .start-row .btn { flex: 1 1 200px; padding: 16px 22px; font-size: 14px; }
+
+  /* ================= TEST INTERFACE ================= */
+  .test-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .test-head-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .qcounter {
+    font-family: var(--display);
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .qcounter .of { color: var(--text-3); font-size: 22px; }
+  .topic-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--steel);
+    background: var(--steel-soft);
+    padding: 5px 10px;
+    border: 1px solid rgba(96,152,194,0.35);
+  }
+  .test-head-right { display: flex; align-items: center; gap: 10px; }
+  .timer {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-2);
+    letter-spacing: 0.1em;
+  }
+
+  .progress-track {
+    height: 4px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--amber), var(--amber-bright));
+    transition: width 0.3s ease;
+  }
+
+  .question-text {
+    font-size: 19px;
+    line-height: 1.55;
+    margin: 24px 0 28px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 16px 18px;
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: all 0.12s;
+    text-align: left;
+    color: inherit;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    width: 100%;
+  }
+  .opt:hover:not(:disabled) { border-color: var(--line-bright); background: var(--bg-2); }
+  .opt:disabled { cursor: default; }
+  .opt-letter {
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    border: 1.5px solid var(--line-bright);
+    color: var(--text-2);
+    display: grid; place-items: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.12s;
+  }
+  .opt-text { padding-top: 4px; }
+  .opt.selected { border-color: var(--amber); background: var(--amber-soft); }
+  .opt.selected .opt-letter { background: var(--amber); border-color: var(--amber); color: var(--bg-0); }
+  .opt.correct { border-color: var(--green); background: var(--green-soft); }
+  .opt.correct .opt-letter { background: var(--green); border-color: var(--green); color: var(--bg-0); }
+  .opt.wrong { border-color: var(--red); background: var(--red-soft); }
+  .opt.wrong .opt-letter { background: var(--red); border-color: var(--red); color: var(--bg-0); }
+
+  .feedback {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border: 1px solid;
+    font-size: 13.5px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .feedback.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); }
+  .feedback.ko { border-color: var(--red); background: var(--red-soft); color: var(--red); }
+  .feedback b { font-weight: 700; letter-spacing: 0.05em; }
+
+  .test-foot {
+    margin-top: 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
+  }
+  .test-foot-left, .test-foot-right { display: flex; gap: 8px; flex-wrap: wrap; }
+  .marker-btn {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    background: transparent;
+    border: 1px dashed var(--line-bright);
+    padding: 10px 14px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: all 0.12s;
+  }
+  .marker-btn:hover { color: var(--warn); border-color: var(--warn); }
+  .marker-btn.on { color: var(--warn); border-color: var(--warn); border-style: solid; background: rgba(250,204,21,0.08); }
+
+  /* Question palette */
+  .palette {
+    margin-top: 22px;
+    padding: 18px;
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+  }
+  .palette-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-bottom: 14px;
+  }
+  .palette-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--text-3);
+  }
+  .palette-legend {
+    display: flex; gap: 12px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .palette-legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .palette-legend i {
+    width: 9px; height: 9px; display: inline-block;
+    border: 1px solid var(--line-bright); background: var(--bg-2);
+  }
+  .palette-legend i.s-ans { background: var(--steel-soft); border-color: var(--steel); }
+  .palette-legend i.s-mark { background: rgba(250,204,21,0.18); border-color: var(--warn); }
+  .palette-legend i.s-cur { background: var(--amber); border-color: var(--amber); }
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+    gap: 4px;
+  }
+  .palette-cell {
+    aspect-ratio: 1;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    color: var(--text-3);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    display: grid; place-items: center;
+    transition: all 0.1s;
+  }
+  .palette-cell:hover { border-color: var(--line-bright); color: var(--text-2); }
+  .palette-cell.answered { background: var(--steel-soft); border-color: var(--steel); color: var(--text); }
+  .palette-cell.marked { background: rgba(250,204,21,0.15); border-color: var(--warn); color: var(--warn); }
+  .palette-cell.current { background: var(--amber); border-color: var(--amber); color: var(--bg-0); font-weight: 700; }
+
+  /* ================= RESULTS ================= */
+  .results-hero {
+    background: linear-gradient(180deg, var(--bg-1), var(--bg-0));
+    border: 1px solid var(--line);
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    text-align: center;
+    position: relative;
+  }
+  .results-hero .stamp { margin-bottom: 22px; }
+  .score-big {
+    font-family: var(--display);
+    font-size: clamp(96px, 18vw, 168px);
+    line-height: 0.85;
+    letter-spacing: 0.02em;
+  }
+  .score-big.pass { color: var(--green); }
+  .score-big.fail { color: var(--red); }
+  .score-big .pct { font-size: 0.4em; color: var(--text-3); margin-left: 4px; vertical-align: super; }
+  .score-verdict {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .score-verdict.pass { color: var(--green); }
+  .score-verdict.fail { color: var(--red); }
+  .score-detail {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .score-detail .cell { background: var(--bg-1); padding: 14px; }
+  .score-detail .v { font-family: var(--mono); font-size: 22px; font-weight: 700; color: var(--text); }
+  .score-detail .l { font-family: var(--mono); font-size: 10px; color: var(--text-3); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 4px; }
+
+  .topic-results {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    padding: 26px;
+    margin-bottom: 22px;
+  }
+  .topic-results h3 {
+    font-family: var(--display);
+    font-size: 22px;
+    letter-spacing: 0.05em;
+    margin-bottom: 18px;
+  }
+  .topic-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .topic-row:last-child { border-bottom: none; }
+  .topic-row .name { font-size: 13.5px; font-weight: 500; }
+  .topic-row .bar-wrap {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    height: 6px;
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+    position: relative;
+  }
+  .topic-row .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--steel), var(--amber));
+    transition: width 0.6s ease;
+  }
+  .topic-row .pct {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: 0.05em;
+  }
+  .topic-row .frac {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-3);
+    margin-left: 8px;
+  }
+  .results-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .results-actions .btn { flex: 1 1 180px; }
+
+  /* ================= REVIEW ================= */
+  .review-filters {
+    display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .filter-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .filter-pill:hover { border-color: var(--line-bright); color: var(--text); }
+  .filter-pill.on { border-color: var(--amber); color: var(--amber); background: var(--amber-soft); }
+  .review-card {
+    background: var(--bg-1);
+    border: 1px solid var(--line);
+    padding: 22px;
+    margin-bottom: 12px;
+    border-left: 3px solid var(--line-bright);
+  }
+  .review-card.right { border-left-color: var(--green); }
+  .review-card.wrong { border-left-color: var(--red); }
+  .review-card.skipped { border-left-color: var(--warn); }
+  .review-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 12px;
+  }
+  .review-head .num { color: var(--amber); font-weight: 700; }
+  .review-head .verdict.right { color: var(--green); }
+  .review-head .verdict.wrong { color: var(--red); }
+  .review-head .verdict.skipped { color: var(--warn); }
+  .review-q { font-size: 15.5px; line-height: 1.55; margin-bottom: 14px; font-weight: 500; }
+  .review-opt {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    margin-bottom: 6px;
+    font-size: 14px;
+    background: var(--bg-2);
+  }
+  .review-opt.you-right { border-color: var(--green); background: var(--green-soft); }
+  .review-opt.you-wrong { border-color: var(--red); background: var(--red-soft); }
+  .review-opt.correct { border-color: var(--green); background: var(--green-soft); }
+  .review-opt-letter {
+    width: 24px; height: 24px;
+    flex-shrink: 0;
+    border: 1px solid var(--line-bright);
+    display: grid; place-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .review-opt.you-right .review-opt-letter, .review-opt.correct .review-opt-letter { background: var(--green); border-color: var(--green); color: var(--bg-0); }
+  .review-opt.you-wrong .review-opt-letter { background: var(--red); border-color: var(--red); color: var(--bg-0); }
+  .review-opt-text { flex: 1; line-height: 1.45; padding-top: 2px; }
+  .review-opt-tag {
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .review-opt.correct .review-opt-tag { color: var(--green); }
+  .review-opt.you-wrong .review-opt-tag { color: var(--red); }
+  .empty-state {
+    padding: 60px 20px;
+    text-align: center;
+    color: var(--text-3);
+    border: 1px dashed var(--line-bright);
+    background: var(--bg-1);
+  }
+  .empty-state .display-h { font-size: 32px; color: var(--text-2); margin-bottom: 8px; }
+
+  /* ================= MODAL ================= */
+  .modal-bg {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: grid; place-items: center;
+    z-index: 100;
+    padding: 20px;
+    backdrop-filter: blur(2px);
+  }
+  .modal {
+    background: var(--bg-1);
+    border: 1px solid var(--amber);
+    padding: 28px 28px 24px;
+    max-width: 460px; width: 100%;
+    box-shadow: var(--shadow);
+  }
+  .modal h3 {
+    font-family: var(--display);
+    font-size: 26px;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .modal p { color: var(--text-2); font-size: 14px; line-height: 1.55; margin-bottom: 18px; }
+  .modal-actions { display: flex; gap: 8px; }
+  .modal-actions .btn { flex: 1; }
+
+  /* ================= MISC ================= */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 640px) {
+    #app { padding: 18px 14px 60px; }
+    .panel, .hero, .topic-results { padding: 20px; }
+    .results-hero { padding: 28px 20px; }
+    .test-head { grid-template-columns: 1fr; }
+    .test-head-right { justify-content: space-between; }
+    .qcounter { font-size: 26px; }
+    .qcounter .of { font-size: 18px; }
+    .question-text { font-size: 17px; }
+    .opt { padding: 14px 14px; font-size: 14.5px; }
+    .topbar-meta { display: none; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+    .hero-stats .hero-stat:nth-child(3) { grid-column: 1 / -1; }
+  }
+
+  /* Keyboard focus */
+  button:focus-visible, .opt:focus-visible, .topic-pick:focus-visible, .palette-cell:focus-visible, .toggle-cell:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+"use strict";
+
+/* =========================================================
+   QUESTIONS DATA
+   ========================================================= */
+const QUESTIONS = [
+{i:1,t:"Lubrication",q:`Which statement best describes the primary purpose of lubrication in a bearing?`,o:[`To increase shaft speed by reducing clearances`,`To reduce friction and wear by separating moving surfaces`,`To increase electrical conductivity through the bearing`,`To make the bearing run hotter during start-up`],a:1},
+{i:2,t:"Lubrication",q:`Viscosity is best defined as a fluid's:`,o:[`Resistance to flow`,`Ability to dissolve oxygen`,`Flash point at atmospheric pressure`,`Tendency to conduct electricity`],a:0},
+{i:3,t:"Lubrication",q:`What is a likely result of using lubricating oil that is too viscous during a cold start?`,o:[`The oil will vaporize and reduce load on the bearing`,`The bearing will automatically run cooler than normal`,`Oil may not reach moving surfaces quickly enough, causing starvation`,`The bearing will require no warm-up period`],a:2},
+{i:4,t:"Lubrication",q:`Boundary lubrication occurs when:`,o:[`The bearing is completely separated by a thick oil film`,`The oil has no additives at all`,`The shaft is stopped and the bearing is empty of oil`,`The lubricant film is too thin to fully separate the surfaces`],a:3},
+{i:5,t:"Lubrication",q:`In a hydrodynamic journal bearing, the load is carried mainly by:`,o:[`A wedge-shaped oil film created by shaft rotation`,`Dry contact between the shaft and bearing shell`,`A magnetic field created by the lube oil pump`,`Grease packed tightly around the journal`],a:0},
+{i:6,t:"Lubrication",q:`A milky or cloudy appearance in lubricating oil usually indicates:`,o:[`Excessive viscosity index improver`,`Water contamination`,`Correct oil temperature`,`Low bearing load`],a:1},
+{i:7,t:"Lubrication",q:`Over-greasing a high-speed rolling element bearing can cause:`,o:[`Automatic alignment of the bearing`,`Permanent reduction in motor current`,`Churning, overheating, and seal damage`,`Complete elimination of bearing wear`],a:2},
+{i:8,t:"Lubrication",q:`Oil analysis showing elevated iron and chromium particles most likely indicates:`,o:[`Wear of steel components`,`Correct oil additive concentration`,`Low water content only`,`Normal new-oil condition`],a:0},
+{i:9,t:"Lubrication",q:`One common purpose of lubricant additives is to:`,o:[`Make all oils interchangeable`,`Remove the need for oil changes`,`Lower the equipment's design load`,`Improve properties such as oxidation resistance, corrosion protection, or film strength`],a:3},
+{i:10,t:"Lubrication",q:`Which practice is best when changing or topping up lubricant?`,o:[`Use any oil with the same colour`,`Use the specified grade, clean containers, and avoid contamination`,`Mix greases freely if the equipment is warm`,`Leave fill caps open so moisture can escape`],a:1},
+{i:11,t:"Pumps and Compressors",q:`In a centrifugal pump, the volute or diffuser mainly converts:`,o:[`Pressure energy into electrical energy`,`Water into steam`,`Velocity energy into pressure energy`,`Heat energy into chemical energy`],a:2},
+{i:12,t:"Pumps and Compressors",q:`Why must a positive displacement pump have pressure relief protection?`,o:[`It cannot pump viscous liquids`,`It can build dangerous pressure if the discharge is blocked`,`It always runs at a lower pressure than a centrifugal pump`,`It cannot develop suction lift`],a:1},
+{i:13,t:"Pumps and Compressors",q:`Cavitation in a pump is most commonly caused when:`,o:[`Pressure at the pump inlet falls below the liquid's vapour pressure`,`The discharge valve is opened slowly`,`The impeller is rotating in the correct direction`,`The pump casing is full of liquid`],a:0},
+{i:14,t:"Pumps and Compressors",q:`Priming a centrifugal pump means:`,o:[`Heating the bearing oil before start-up`,`Starting with the discharge valve fully closed forever`,`Opening the casing drain and leaving it open`,`Filling the casing and suction line with liquid and removing air`],a:3},
+{i:15,t:"Pumps and Compressors",q:`Flow from a centrifugal pump is normally controlled by:`,o:[`Throttling the suction valve until cavitation begins`,`Closing the vent valve on the casing`,`Adjusting the discharge valve or using a suitable control method`,`Removing the pump's mechanical seal`],a:2},
+{i:16,t:"Pumps and Compressors",q:`A plugged pump suction strainer will most likely cause:`,o:[`Higher suction pressure and lower vibration`,`Reduced flow, low suction pressure, and possible cavitation`,`Improved pump efficiency`,`Automatic correction of pump alignment`],a:1},
+{i:17,t:"Pumps and Compressors",q:`A small amount of leakage from pump shaft packing is often required to:`,o:[`Cool and lubricate the packing`,`Prime the discharge line`,`Increase pump head`,`Prevent rotation of the shaft`],a:0},
+{i:18,t:"Pumps and Compressors",q:`The purpose of a mechanical seal on a pump is to:`,o:[`Increase the suction lift beyond atmospheric limits`,`Act as a pressure relief valve`,`Replace the impeller wear ring`,`Minimize leakage where the rotating shaft exits the casing`],a:3},
+{i:19,t:"Pumps and Compressors",q:`An air chamber on a reciprocating pump is used to:`,o:[`Raise the temperature of the pumped liquid`,`Prevent pump priming`,`Dampen pulsations in the discharge flow`,`Convert the pump to centrifugal operation`],a:2},
+{i:20,t:"Pumps and Compressors",q:`Poor pump-to-motor alignment can lead to:`,o:[`Elimination of shaft vibration`,`Bearing, coupling, and seal wear`,`Lower fluid temperature at all loads`,`Increased suction pressure`],a:1},
+{i:21,t:"Pumps and Compressors",q:`The purpose of an intercooler in a multi-stage air compressor is to:`,o:[`Cool air between stages and reduce compression work`,`Heat air before the first stage`,`Prevent air from entering the receiver`,`Lubricate the compressor crankshaft directly`],a:0},
+{i:22,t:"Pumps and Compressors",q:`An aftercooler is installed after the final stage of compression mainly to:`,o:[`Increase air temperature for storage`,`Prevent any moisture from condensing`,`Replace the receiver safety valve`,`Cool compressed air and condense moisture`],a:3},
+{i:23,t:"Pumps and Compressors",q:`A compressed-air receiver is used to:`,o:[`Increase compressor speed`,`Prevent pressure from building in the system`,`Store air, stabilize pressure, and collect some moisture`,`Remove the need for pressure relief devices`],a:2},
+{i:24,t:"Pumps and Compressors",q:`A compressor unloader is used during start-up to:`,o:[`Increase the compression ratio immediately`,`Allow the compressor to start with little or no load`,`Flood the cylinders with condensate`,`Stop the motor before the compressor turns`],a:1},
+{i:25,t:"Pumps and Compressors",q:`A two-stage compressor is commonly used because it:`,o:[`Can produce higher pressures more efficiently than one stage alone`,`Requires no cooling between stages`,`Uses no valves or controls`,`Cannot be connected to a receiver`],a:0},
+{i:26,t:"Boiler Safety Devices",q:`The main purpose of a boiler safety valve is to:`,o:[`Control normal operating pressure`,`Maintain normal water level`,`Prevent pressure from exceeding a safe limit`,`Drain sludge from the boiler`],a:2},
+{i:27,t:"Boiler Safety Devices",q:`Why is it unsafe to install a shutoff valve between a boiler and its safety valve?`,o:[`It would make the safety valve open too early`,`The safety valve could be isolated from the boiler`,`It would increase feedwater temperature`,`It would prevent the pressure gauge from working`],a:1},
+{i:28,t:"Boiler Safety Devices",q:`The set pressure of a safety valve is the pressure at which the valve:`,o:[`Starts to open`,`Is removed for inspection`,`Must be hand lifted by the operator`,`Is guaranteed to leak continuously`],a:0},
+{i:29,t:"Boiler Safety Devices",q:`Safety valve blowdown is the difference between the valve's set pressure and its:`,o:[`Hydrostatic test pressure`,`Normal feedwater pressure`,`Boiler water pH`,`Reseating pressure`],a:3},
+{i:30,t:"Boiler Safety Devices",q:`The purpose of a siphon or pigtail below a steam pressure gauge is to:`,o:[`Increase steam pressure at the gauge`,`Drain the boiler automatically`,`Protect the gauge by keeping live steam out of the mechanism`,`Act as the main safety valve`],a:2},
+{i:31,t:"Boiler Safety Devices",q:`The purpose of a gauge glass is to show:`,o:[`The boiler water level`,`The stack gas oxygen level`,`The exact hardness of the feedwater`,`The furnace temperature`],a:0},
+{i:32,t:"Boiler Safety Devices",q:`Regular blowdown of the water column and gauge glass is performed mainly to:`,o:[`Lower the boiler's safety valve setting`,`Confirm the connections are clear and the level indication is reliable`,`Add chemicals to the boiler`,`Increase the firing rate`],a:1},
+{i:33,t:"Boiler Safety Devices",q:`A low-water fuel cutoff is designed to:`,o:[`Increase the feedwater pump speed at all times`,`Open the safety valve at high pressure`,`Prevent boiler blowdown`,`Stop the burner when water level falls below a safe point`],a:3},
+{i:34,t:"Boiler Safety Devices",q:`A high-limit pressure control on a steam boiler will normally:`,o:[`Shut down the burner if pressure exceeds its set point`,`Open the bottom blowdown valve`,`Raise the water level automatically`,`Bypass the flame scanner`],a:0},
+{i:35,t:"Boiler Safety Devices",q:`The flame safeguard system is intended to:`,o:[`Control boiler water pH`,`Supervise ignition and shut off fuel on flame failure`,`Measure stack particulate emissions only`,`Replace the operator's logbook`],a:1},
+{i:36,t:"Boiler Safety Devices",q:`The main purpose of a furnace pre-purge before burner ignition is to:`,o:[`Warm the safety valve spring`,`Raise boiler water alkalinity`,`Clear any combustible mixture from the furnace`,`Open the steam stop valve automatically`],a:2},
+{i:37,t:"Boiler Safety Devices",q:`An air-proving switch in a burner system verifies that:`,o:[`The feedwater pump is running`,`The boiler has no water in it`,`The safety valve is open`,`Combustion air or draft has been established before fuel is admitted`],a:3},
+{i:38,t:"Boiler Safety Devices",q:`If the main burner flame fails during normal firing, the flame safeguard should:`,o:[`Increase the fuel flow to relight the burner`,`Shut off fuel and initiate the required lockout or recycle sequence`,`Open the bottom blowdown valve`,`Bypass all interlocks until the operator arrives`],a:1},
+{i:39,t:"Boiler Safety Devices",q:`The purpose of an automatic feedwater regulator is to:`,o:[`Maintain the boiler water level by controlling feedwater flow`,`Open the safety valve during start-up`,`Lower the fuel pressure during normal operation`,`Measure stack opacity`],a:0},
+{i:40,t:"Boiler Safety Devices",q:`A check valve in a feedwater line is installed mainly to:`,o:[`Control flame shape`,`Add oxygen to the boiler water`,`Prevent backflow from the boiler into the feedwater system`,`Reduce safety valve capacity`],a:2},
+{i:41,t:"Boiler Safety Devices",q:`A steam stop valve is used to:`,o:[`Measure boiler water conductivity`,`Inject boiler treatment chemicals`,`Vent the furnace before lighting off`,`Isolate the boiler from the steam header or main steam line`],a:3},
+{i:42,t:"Boiler Safety Devices",q:`Try cocks on a boiler are used to:`,o:[`Adjust fuel-air ratio`,`Verify boiler water level independently of the gauge glass`,`Test stack gas oxygen`,`Drain the condensate receiver`],a:1},
+{i:43,t:"Boiler Safety Devices",q:`The safety valve relieving capacity must be sufficient to:`,o:[`Relieve steam at least as fast as the boiler can generate it under maximum firing conditions`,`Maintain normal boiler water hardness`,`Keep the burner firing continuously`,`Replace normal feedwater controls`],a:0},
+{i:44,t:"Plant (Boiler) Operation",q:`Before starting a boiler after an outage, the operator should first verify that:`,o:[`All safety devices are bypassed for start-up`,`The steam stop valve is fully open regardless of pressure`,`Bottom blowdown is left open`,`The boiler is safe to start, with proper water level, auxiliaries available, and required checks complete`],a:3},
+{i:45,t:"Plant (Boiler) Operation",q:`Raising steam too quickly in a cold boiler can cause:`,o:[`Improved metal life`,`Thermal stress and possible leakage or damage`,`Lower expansion of boiler parts`,`Immediate removal of all scale`],a:1},
+{i:46,t:"Plant (Boiler) Operation",q:`Steam line drains are opened during warm-up mainly to:`,o:[`Increase dissolved solids`,`Test the feedwater pump`,`Remove condensate and reduce the chance of water hammer`,`Lower the safety valve setting`],a:2},
+{i:47,t:"Plant (Boiler) Operation",q:`Before putting a boiler on a steam header, the boiler pressure should be:`,o:[`Close to header pressure, with drains open and the stop valve opened slowly`,`At zero pressure, with the stop valve opened quickly`,`Far above header pressure to clear the line`,`Unimportant if the feedwater pump is running`],a:0},
+{i:48,t:"Plant (Boiler) Operation",q:`If the water level cannot be seen in the gauge glass while a boiler is firing, the safest immediate action is to:`,o:[`Increase firing rate until steam pressure rises`,`Open the safety valve by hand`,`Add cold water as fast as possible without shutting down`,`Shut off fuel and secure the boiler according to emergency procedure`],a:3},
+{i:49,t:"Plant (Boiler) Operation",q:`Adding cold feedwater rapidly to a hot boiler can cause:`,o:[`Lower dissolved oxygen`,`Improved boiler circulation`,`Thermal shock to boiler metal`,`Automatic safety valve reseating`],a:2},
+{i:50,t:"Plant (Boiler) Operation",q:`A proper boiler room log should include:`,o:[`Pressures, levels, temperatures, tests, operating changes, and abnormal conditions`,`Only the operator's name at the start of the shift`,`Only entries made after breakdowns`,`No readings if the plant is operating normally`],a:0},
+{i:51,t:"Plant (Boiler) Operation",q:`Abnormally high stack temperature may indicate:`,o:[`Perfect heat transfer`,`Fouled heat-transfer surfaces, scale, soot, or excessive excess air`,`Too much condensate return`,`A properly closed steam stop valve`],a:1},
+{i:52,t:"Plant (Boiler) Operation",q:`Black smoke from an oil-fired boiler usually suggests:`,o:[`Too much dissolved oxygen in the feedwater`,`A safety valve lifting at set pressure`,`Incomplete combustion from poor atomization or insufficient air`,`Low boiler water conductivity only`],a:2},
+{i:53,t:"Plant (Boiler) Operation",q:`Bottom blowdown is used mainly to:`,o:[`Raise the boiler water level`,`Warm the steam header`,`Increase the concentration of dissolved solids`,`Remove sludge and sediment from the lower part of the boiler`],a:3},
+{i:54,t:"Plant (Boiler) Operation",q:`Continuous blowdown is used primarily to control:`,o:[`Furnace draft`,`Boiler water dissolved solids concentration`,`Oil burner atomizing pressure`,`Cooling tower fan speed`],a:1},
+{i:55,t:"Plant (Boiler) Operation",q:`After blowing down a gauge glass, the water level should:`,o:[`Return promptly to a normal visible level`,`Stay empty until the next shift`,`Rise above the top of the glass permanently`,`Cause the safety valve to lift`],a:0},
+{i:56,t:"Plant (Boiler) Operation",q:`A normal planned shutdown should generally include:`,o:[`Closing all drains before the line cools`,`Bypassing high-limit controls`,`Reducing load and cooling the boiler gradually according to procedure`,`Removing the gauge glass while the boiler is under pressure`],a:2},
+{i:57,t:"Plant (Boiler) Operation",q:`Wet layup is normally used when a boiler is:`,o:[`Being scrapped permanently`,`Out of service for a short period and kept full of treated water`,`Open for internal inspection`,`Stored completely dry for years`],a:1},
+{i:58,t:"Plant (Boiler) Operation",q:`Dry layup is usually selected when a boiler will be:`,o:[`Fired immediately at high load`,`Used as a condensate receiver`,`Kept full of untreated raw water`,`Out of service for an extended period after being cleaned and dried`],a:3},
+{i:59,t:"Plant (Boiler) Operation",q:`Burner cycling that is too frequent can indicate:`,o:[`Improper control settings, low load, or control problems`,`Perfectly matched load at all times`,`No need for maintenance`,`Zero steam demand and no pressure changes`],a:0},
+{i:60,t:"Plant (Boiler) Operation",q:`Low-fire operation during boiler warm-up is used to:`,o:[`Prevent any circulation in the boiler`,`Reduce the need for a water level check`,`Warm the boiler gradually and reduce thermal stress`,`Open the safety valve sooner`],a:2},
+{i:61,t:"Plant (Boiler) Operation",q:`In a boiler emergency involving unsafe firing conditions, the first priority is to:`,o:[`Continue firing until the shift ends`,`Stop fuel/combustion and follow the plant emergency procedure`,`Open all chemical feed valves`,`Ignore alarms until pressure reaches zero`],a:1},
+{i:62,t:"Power Plant/Heating Plant Maintenance",q:`The purpose of lockout/tagout is to:`,o:[`Make equipment easier to paint`,`Increase the output of a pump`,`Show who owns a tool box`,`Prevent unexpected energization or start-up during work`],a:3},
+{i:63,t:"Power Plant/Heating Plant Maintenance",q:`A confined space entry should include, as required by procedure:`,o:[`Entry without communication to avoid distraction`,`Atmosphere testing, ventilation, permit controls, and rescue planning`,`Only a flashlight and a wrench`,`Closing all vents before anyone enters`],a:1},
+{i:64,t:"Power Plant/Heating Plant Maintenance",q:`A hot work permit is used mainly to control hazards from:`,o:[`Water softener regeneration`,`Normal boiler feedwater flow`,`Welding, cutting, grinding, or other ignition sources`,`Reading a pressure gauge`],a:2},
+{i:65,t:"Power Plant/Heating Plant Maintenance",q:`Which is a basic safe hoisting practice?`,o:[`Never stand under a suspended load`,`Use any sling regardless of rating`,`Shock-load the sling to test it`,`Lift first and estimate the load later`],a:0},
+{i:66,t:"Power Plant/Heating Plant Maintenance",q:`A safe ladder practice is to:`,o:[`Stand on the top cap to gain height`,`Maintain three points of contact and secure the ladder when required`,`Use a damaged ladder for short jobs only`,`Place the ladder on movable equipment`],a:1},
+{i:67,t:"Power Plant/Heating Plant Maintenance",q:`Flange bolts should normally be tightened:`,o:[`On one side only, starting at the top`,`Only until the first bolt is fully tight`,`With no regard for torque or sequence`,`Evenly in a cross or star pattern to compress the gasket uniformly`],a:3},
+{i:68,t:"Power Plant/Heating Plant Maintenance",q:`Good hand-tool practice includes:`,o:[`Using a screwdriver as a chisel whenever convenient`,`Using damaged handles if gloves are worn`,`Using the correct tool for the job and keeping tools in good condition`,`Adding a pipe extension to every wrench`],a:2},
+{i:69,t:"Power Plant/Heating Plant Maintenance",q:`Before internal boiler inspection, the boiler should be:`,o:[`Isolated, depressurized, drained, cooled, locked out, and ventilated according to procedure`,`Kept under normal steam pressure`,`Left connected to the header with stop valve open`,`Entered immediately after firing stops`],a:0},
+{i:70,t:"Power Plant/Heating Plant Maintenance",q:`A hydrostatic test is performed primarily to:`,o:[`Measure stack oxygen`,`Check pressure-tightness under controlled water pressure`,`Clean soot from boiler tubes`,`Regenerate an ion exchange softener`],a:1},
+{i:71,t:"Power Plant/Heating Plant Maintenance",q:`Mechanical cleaning of boiler tubes is used to:`,o:[`Increase water hardness`,`Bypass safety controls`,`Replace normal blowdown permanently`,`Remove soot, scale, or deposits and restore heat transfer`],a:3},
+{i:72,t:"Power Plant/Heating Plant Maintenance",q:`Chemical cleaning must be controlled carefully because:`,o:[`It can only clean dry surfaces`,`It eliminates all need for inspection`,`Incorrect chemical strength or time can damage metal or create hazards`,`It prevents neutralization after cleaning`],a:2},
+{i:73,t:"Power Plant/Heating Plant Maintenance",q:`Preventive maintenance is intended to:`,o:[`Reduce failures by planned inspection, testing, and servicing`,`Replace operator rounds completely`,`Delay repairs until a breakdown occurs`,`Keep no records of equipment condition`],a:0},
+{i:74,t:"Water Treatment",q:`Water hardness is caused mainly by dissolved salts of:`,o:[`Sodium and potassium`,`Calcium and magnesium`,`Nitrogen and oxygen`,`Hydrogen and helium`],a:1},
+{i:75,t:"Water Treatment",q:`Scale on boiler heating surfaces is dangerous because it:`,o:[`Improves heat transfer`,`Lowers metal temperature at high firing rate`,`Insulates the metal, reduces heat transfer, and can cause overheating`,`Prevents all corrosion`],a:2},
+{i:76,t:"Water Treatment",q:`A sodium zeolite softener removes hardness by:`,o:[`Exchanging calcium and magnesium ions for sodium ions`,`Boiling the water into steam`,`Adding oxygen to the water`,`Filtering out dissolved gases only`],a:0},
+{i:77,t:"Water Treatment",q:`Brine is used in a water softener to:`,o:[`Increase boiler water hardness`,`Measure condensate temperature`,`Remove oxygen from steam`,`Regenerate the ion exchange resin`],a:3},
+{i:78,t:"Water Treatment",q:`A deaerator removes dissolved oxygen and carbon dioxide mainly by:`,o:[`Cooling the water below freezing`,`Heating and venting the gases`,`Adding sand to the water`,`Increasing raw water hardness`],a:1},
+{i:79,t:"Water Treatment",q:`Dissolved oxygen in boiler feedwater is most likely to cause:`,o:[`Better steam quality`,`Lower stack temperature`,`Pitting corrosion`,`Permanent scale removal`],a:2},
+{i:80,t:"Water Treatment",q:`Sodium sulfite is commonly used in boiler water treatment as a/an:`,o:[`Oxygen scavenger`,`Fuel atomizer`,`Oil demulsifier only`,`Air filter medium`],a:0},
+{i:81,t:"Water Treatment",q:`Maintaining proper boiler water alkalinity and pH helps to:`,o:[`Increase oxygen pitting`,`Prevent any need for blowdown`,`Make hard water acceptable without treatment`,`Control corrosion and support internal treatment reactions`],a:3},
+{i:82,t:"Water Treatment",q:`Excessive total dissolved solids in boiler water can cause:`,o:[`Lower boiler water conductivity`,`Foaming, priming, and carryover`,`Lower need for blowdown`,`Automatic removal of sludge`],a:1},
+{i:83,t:"Water Treatment",q:`A boiler water conductivity test is commonly used to estimate:`,o:[`Steam turbine speed`,`Stack gas oxygen`,`Dissolved solids concentration`,`Fuel viscosity`],a:2},
+{i:84,t:"Water Treatment",q:`Boiler blowdown is used to control:`,o:[`Dissolved and suspended solids in boiler water`,`Cooling tower fan direction`,`Burner scanner sensitivity`,`Steam header insulation thickness`],a:0},
+{i:85,t:"Water Treatment",q:`Phosphate treatment in a boiler is commonly used to:`,o:[`Increase raw water hardness`,`Remove nitrogen from combustion air`,`Stop all condensate return`,`Precipitate hardness as removable sludge`],a:3},
+{i:86,t:"Water Treatment",q:`A sludge conditioner helps by:`,o:[`Turning sludge into hard scale`,`Preventing any need for water testing`,`Keeping precipitated solids fluid and removable by blowdown`,`Increasing dissolved oxygen`],a:2},
+{i:87,t:"Water Treatment",q:`Caustic embrittlement is associated with:`,o:[`Low pressure air in a receiver`,`Cracking promoted by concentrated caustic conditions and stress`,`Correct refrigeration superheat`,`Normal bearing grease selection`],a:1},
+{i:88,t:"Water Treatment",q:`Priming in a steam boiler is:`,o:[`Carryover of water droplets with steam`,`The first step in starting a centrifugal pump`,`A method of drying a boiler for layup`,`A safety valve capacity test`],a:0},
+{i:89,t:"Water Treatment",q:`Foaming in a boiler may be caused by:`,o:[`Very low dissolved solids only`,`Perfectly clean water only`,`Low water level only`,`High dissolved solids, oil, or organic contamination`],a:3},
+{i:90,t:"Water Treatment",q:`Condensate return is valuable because it is usually:`,o:[`Cold, hard raw water`,`Hot, treated water with relatively low dissolved solids`,`Full of suspended mud`,`Unusable in boiler feed systems`],a:1},
+{i:91,t:"Water Treatment",q:`A steam trap that fails open will usually:`,o:[`Cause no energy loss`,`Prevent all condensate flow`,`Waste live steam and energy`,`Regenerate the softener`],a:2},
+{i:92,t:"Water Treatment",q:`A steam trap that fails closed can cause:`,o:[`Waterlogging, poor heating, and possible water hammer`,`Lower condensate level in the equipment`,`Increased steam flow through the trap`,`Removal of non-condensables at all times`],a:0},
+{i:93,t:"Water Treatment",q:`In a cooling tower, evaporation tends to:`,o:[`Remove all dissolved minerals from the remaining water`,`Lower the cycles of concentration to zero`,`Prevent scale from forming under all conditions`,`Leave minerals behind and increase concentration in the circulating water`],a:3},
+{i:94,t:"Prime Movers and Engines",q:`A prime mover is a machine that:`,o:[`Only stores compressed air`,`Converts energy into mechanical work`,`Only measures pressure`,`Prevents boiler water carryover`],a:1},
+{i:95,t:"Prime Movers and Engines",q:`A steam turbine rotor turns because steam:`,o:[`Is chemically converted into oil`,`Removes all load from the shaft`,`Exerts impulse or reaction forces on blades`,`Condenses before reaching the blades`],a:2},
+{i:96,t:"Prime Movers and Engines",q:`In an impulse turbine stage, the pressure drop occurs mainly in the:`,o:[`Stationary nozzles`,`Generator windings`,`Cooling tower basin`,`Lubricating oil cooler`],a:0},
+{i:97,t:"Prime Movers and Engines",q:`In a reaction turbine, pressure drop occurs:`,o:[`Only in the condenser hotwell`,`Only in the boiler drum`,`Only in the lube oil filter`,`Across both fixed and moving blades`],a:3},
+{i:98,t:"Prime Movers and Engines",q:`The purpose of a turbine overspeed trip is to:`,o:[`Increase speed during start-up`,`Shut off the steam supply if speed becomes excessive`,`Open the boiler bottom blowdown valve`,`Increase condenser pressure intentionally`],a:1},
+{i:99,t:"Prime Movers and Engines",q:`A steam turbine is warmed up slowly mainly to prevent:`,o:[`Correct alignment`,`Normal condensation in the condenser`,`Differential expansion, water damage, and thermal stress`,`Lubricating oil flow`],a:2},
+{i:100,t:"Prime Movers and Engines",q:`A surface condenser on a steam turbine system is used to:`,o:[`Condense exhaust steam and create vacuum`,`Superheat boiler steam`,`Atomize fuel oil`,`Increase boiler water hardness`],a:0},
+{i:101,t:"Prime Movers and Engines",q:`A cooling tower rejects heat mainly by:`,o:[`Electrolysis`,`Water hammer`,`Ion exchange`,`Evaporation of a portion of the circulating water`],a:3},
+{i:102,t:"Prime Movers and Engines",q:`The basic gas turbine cycle is:`,o:[`Condense, pump, boil, expand`,`Compress air, add heat by combustion, expand through a turbine`,`Evaporate refrigerant, compress, condense, expand`,`Soften, deaerate, blow down, regenerate`],a:1},
+{i:103,t:"Prime Movers and Engines",q:`A regenerator in a gas turbine plant is used to:`,o:[`Drain condensate from a steam header`,`Regenerate water softener resin`,`Preheat compressed air using exhaust heat`,`Cool the condenser hotwell`],a:2},
+{i:104,t:"Prime Movers and Engines",q:`The four strokes in a four-stroke internal combustion engine are:`,o:[`Intake, compression, power, exhaust`,`Prime, purge, ignite, blowdown`,`Evaporate, compress, condense, expand`,`Fill, soften, deaerate, feed`],a:0},
+{i:105,t:"Prime Movers and Engines",q:`A diesel engine ignites fuel primarily by:`,o:[`An external spark plug at all loads`,`The boiler safety valve opening`,`A flame scanner in the exhaust`,`Heat generated by compressing air in the cylinder`],a:3},
+{i:106,t:"Prime Movers and Engines",q:`A spark ignition engine uses:`,o:[`Only compressed air with no fuel`,`A spark plug to ignite the air-fuel mixture`,`A steam nozzle to ignite fuel`,`A cooling tower fan as the ignition source`],a:1},
+{i:107,t:"Prime Movers and Engines",q:`Engine jacket water or coolant is used to:`,o:[`Increase piston temperature without limit`,`Replace crankcase oil`,`Remove heat from cylinders and other engine parts`,`Atomize boiler fuel oil`],a:2},
+{i:108,t:"Prime Movers and Engines",q:`Black exhaust smoke from a diesel engine most often indicates:`,o:[`Incomplete combustion from excess fuel or insufficient air`,`Perfect fuel-air mixture`,`No load on the engine`,`A clean air filter and correct injection timing under all conditions`],a:0},
+{i:109,t:"Auxiliary Building Systems",q:`The purpose of a backflow preventer on a potable water system is to:`,o:[`Protect the potable water supply from contamination`,`Increase boiler water hardness`,`Vent sewer gas into the building`,`Increase pump cavitation`],a:0},
+{i:110,t:"Auxiliary Building Systems",q:`A trap seal in a sanitary drainage system is used to:`,o:[`Increase fixture drain noise`,`Prevent steam traps from opening`,`Block sewer gas from entering occupied spaces`,`Control lighting levels`],a:2},
+{i:111,t:"Auxiliary Building Systems",q:`A vent stack in a drainage system helps to:`,o:[`Increase siphoning of traps`,`Equalize pressure and protect trap seals`,`Lower boiler pressure`,`Act as a fire sprinkler main`],a:1},
+{i:112,t:"Auxiliary Building Systems",q:`Illuminance for lighting is commonly measured in:`,o:[`kPa`,`ppm`,`kilowatts`,`lux or foot-candles`],a:3},
+{i:113,t:"Auxiliary Building Systems",q:`Emergency lighting is intended to:`,o:[`Provide illumination for egress when normal power fails`,`Increase steam pressure during a shutdown`,`Replace the fire alarm system entirely`,`Cool the chiller condenser water`],a:0},
+{i:114,t:"Auxiliary Building Systems",q:`A cross connection is:`,o:[`A correctly installed pipe hanger`,`The normal connection between a motor and pump`,`A connection that could allow contamination of potable water`,`An electrical ground wire only`],a:2},
+{i:115,t:"Auxiliary Building Systems",q:`A sump pump is used to:`,o:[`Measure room humidity`,`Remove liquid from a collection pit or low point`,`Raise the temperature of potable water`,`Set the boiler safety valve`],a:1},
+{i:116,t:"Auxiliary Building Systems",q:`A trap primer is installed to:`,o:[`Add oil to compressor cylinders`,`Clean lighting fixtures`,`Raise cooling tower conductivity`,`Maintain a water seal in a floor drain trap`],a:3},
+{i:117,t:"Refrigeration",q:`The basic purpose of a refrigeration system is to:`,o:[`Destroy heat permanently`,`Move heat from a lower-temperature area to a higher-temperature area`,`Create pressure without work input`,`Eliminate the need for insulation`],a:1},
+{i:118,t:"Refrigeration",q:`In a vapour-compression refrigeration system, the evaporator:`,o:[`Absorbs heat as low-pressure refrigerant boils`,`Compresses refrigerant vapour`,`Rejects heat to the condenser water only`,`Stores liquid refrigerant at high pressure`],a:0},
+{i:119,t:"Refrigeration",q:`The compressor in a refrigeration system is used to:`,o:[`Lower refrigerant pressure and temperature`,`Absorb heat from the chilled space directly`,`Raise refrigerant vapour pressure and temperature`,`Remove air filters from the duct system`],a:2},
+{i:120,t:"Refrigeration",q:`The condenser in a vapour-compression system:`,o:[`Boils low-pressure refrigerant`,`Meters refrigerant into the evaporator`,`Raises suction pressure`,`Rejects heat and condenses refrigerant vapour into liquid`],a:3},
+{i:121,t:"Refrigeration",q:`An expansion valve mainly:`,o:[`Raises compressor discharge pressure`,`Meters refrigerant and creates a pressure drop into the evaporator`,`Removes all oil from the compressor`,`Condenses refrigerant vapour`],a:1},
+{i:122,t:"Refrigeration",q:`Refrigerant superheat is:`,o:[`The amount of liquid refrigerant in the receiver`,`The temperature of water leaving a cooling tower`,`Vapour temperature above its saturation temperature at the same pressure`,`The pressure drop through a suction strainer`],a:2},
+{i:123,t:"Refrigeration",q:`Adequate evaporator outlet superheat helps to:`,o:[`Protect the compressor from liquid refrigerant carryover`,`Keep the evaporator completely full of liquid at the compressor inlet`,`Make the condenser unnecessary`,`Open the high-pressure cutout`],a:0},
+{i:124,t:"Refrigeration",q:`Liquid subcooling is:`,o:[`Vapour above saturation temperature`,`The difference between motor current and voltage`,`Ice buildup on an evaporator fan belt`,`Liquid refrigerant cooled below its saturation temperature at the same pressure`],a:3},
+{i:125,t:"Refrigeration",q:`A high-pressure cutout may trip because of:`,o:[`Low condenser pressure only`,`Dirty condenser, failed condenser fan, closed water valve, or non-condensables`,`Too much evaporator airflow only`,`Normal pump-down operation only`],a:1},
+{i:126,t:"Refrigeration",q:`Low suction pressure in a refrigeration system could be caused by:`,o:[`A wide-open expansion valve at high load only`,`An oversized condenser only`,`Low charge, restricted metering device, low load, or iced evaporator`,`Non-condensables in the condenser only`],a:2},
+{i:127,t:"Refrigeration",q:`Non-condensable gases in a refrigeration system commonly cause:`,o:[`High head pressure and poor condenser heat transfer`,`Perfect condenser operation`,`Zero compressor discharge temperature`,`Automatic oil return under all conditions`],a:0},
+{i:128,t:"Refrigeration",q:`The purpose of a filter-drier is to:`,o:[`Raise evaporator pressure`,`Replace the expansion valve`,`Add moisture to the system`,`Remove moisture, acids, and particles from refrigerant`],a:3},
+{i:129,t:"Refrigeration",q:`Moisture in a refrigeration system can:`,o:[`Improve compressor lubrication`,`Freeze at the expansion device and contribute to acid formation`,`Lower head pressure under all conditions`,`Remove the need for evacuation`],a:1},
+{i:130,t:"Refrigeration",q:`Liquid slugging in a compressor is dangerous because:`,o:[`Liquid is highly compressible`,`It reduces all mechanical stress`,`Incompressible liquid can damage valves, pistons, or rods`,`It improves oil circulation under all conditions`],a:2},
+{i:131,t:"Refrigeration",q:`An absorption refrigeration system differs from a mechanical compression system because it:`,o:[`Uses heat and an absorbent-refrigerant pair instead of a mechanical compressor as the main driver`,`Has no evaporator`,`Uses only air as the refrigerant`,`Cannot reject heat`],a:0},
+{i:132,t:"Refrigeration",q:`A pump-down control sequence is used to:`,o:[`Increase evaporator pressure before every stop`,`Flood the compressor with liquid refrigerant`,`Eliminate the need for a receiver`,`Close the liquid solenoid and let the compressor lower evaporator pressure before stopping`],a:3},
+{i:133,t:"Heating, Ventilating and Air Conditioning",q:`Human comfort in an occupied space depends on factors including:`,o:[`Boiler water hardness only`,`Lighting voltage only`,`Compressor crankcase oil only`,`Temperature, humidity, air movement, radiant temperature, and air cleanliness`],a:3},
+{i:134,t:"Heating, Ventilating and Air Conditioning",q:`Relative humidity is the ratio of actual water vapour in air to:`,o:[`The maximum water vapour the air can hold at the same temperature`,`The amount of nitrogen in the air`,`The boiler steam pressure`,`The condenser water flow rate`],a:0},
+{i:135,t:"Heating, Ventilating and Air Conditioning",q:`A humidifier is used to:`,o:[`Remove all outdoor air from a building`,`Add moisture to air`,`Lower water level in a boiler`,`Increase refrigerant subcooling only`],a:1},
+{i:136,t:"Heating, Ventilating and Air Conditioning",q:`Mechanical dehumidification of air is commonly achieved by:`,o:[`Heating air above the boiling point of water`,`Adding steam to the air stream`,`Cooling air below its dew point so moisture condenses`,`Opening the steam safety valve`],a:2},
+{i:137,t:"Heating, Ventilating and Air Conditioning",q:`A higher MERV rating on an air filter generally means:`,o:[`Better particle capture, often with greater pressure drop`,`No need to replace the filter`,`Lower filtration efficiency`,`Lower fan energy at all conditions`],a:0},
+{i:138,t:"Heating, Ventilating and Air Conditioning",q:`A variable air volume (VAV) system controls zone temperature mainly by:`,o:[`Changing boiler water conductivity`,`Running all fans at zero speed`,`Bypassing all air filters`,`Varying the amount of supply air delivered to the zone`],a:3},
+{i:139,t:"Heating, Ventilating and Air Conditioning",q:`An economizer cycle uses:`,o:[`Boiler blowdown to cool a space`,`Condensate return as refrigerant`,`Outdoor air for cooling when outdoor conditions are suitable`,`A safety valve to control humidity`],a:2},
+{i:140,t:"Heating, Ventilating and Air Conditioning",q:`A dirty cooling coil will usually:`,o:[`Improve airflow and heat transfer`,`Reduce heat transfer and increase air-side pressure drop`,`Increase filter life permanently`,`Eliminate condensate formation`],a:1},
+{i:141,t:"Heating, Ventilating and Air Conditioning",q:`A damper in an air duct is used to:`,o:[`Control or balance airflow`,`Remove hardness from water`,`Store compressed air`,`Set safety valve blowdown`],a:0},
+{i:142,t:"Heating, Ventilating and Air Conditioning",q:`Duct static pressure losses are caused by:`,o:[`Steam quality only`,`Feedwater pH only`,`Engine ignition timing only`,`Friction, fittings, filters, coils, and other restrictions`],a:3},
+{i:143,t:"Heating and Cooling Systems",q:`The purpose of a steam trap is to:`,o:[`Raise boiler water level`,`Add air to the steam main`,`Remove condensate and air while preventing live steam loss`,`Increase stack temperature`],a:2},
+{i:144,t:"Heating and Cooling Systems",q:`Water hammer in a steam heating system is commonly caused by:`,o:[`Condensate being carried by steam or rapid condensation in piping`,`Correctly sloped and drained steam lines`,`Properly operating steam traps only`,`Low dissolved solids in boiler water only`],a:0},
+{i:145,t:"Heating and Cooling Systems",q:`An expansion tank in a hot water heating system is used to:`,o:[`Remove all oxygen from feedwater`,`Accommodate expansion of water as it heats`,`Increase refrigerant superheat`,`Store compressed air for plant tools`],a:1},
+{i:146,t:"Heating and Cooling Systems",q:`Air trapped in a hydronic heating system can cause:`,o:[`Improved circulation`,`Lower corrosion risk`,`Perfect heat transfer`,`Noise, corrosion, air binding, and poor heat transfer`],a:3},
+{i:147,t:"Heating and Cooling Systems",q:`A heat pump reversing valve is used to:`,o:[`Regenerate softener resin`,`Start a diesel engine`,`Change the refrigerant flow direction for heating or cooling mode`,`Open a boiler safety valve`],a:2},
+{i:148,t:"Heating and Cooling Systems",q:`An energy recovery ventilator is used to:`,o:[`Transfer heat, and sometimes moisture, between exhaust air and incoming outdoor air`,`Drain bottom blowdown continuously`,`Increase pump cavitation`,`Remove the need for ventilation`],a:0},
+{i:149,t:"Heating and Cooling Systems",q:`A direct digital control (DDC) system uses:`,o:[`Only manual valves with no sensors`,`Sensors, controller logic, and output devices such as actuators`,`Boiler scale as a control signal`,`Only pneumatic tubing and no controller`],a:1},
+{i:150,t:"Types of Plants",q:`Hospitals, universities, pulp mills, food plants, and district energy systems commonly employ power engineers because they often operate:`,o:[`Only office lighting with no mechanical systems`,`Only hand tools and ladders`,`Only gravity drainage with no pressure equipment`,`Boilers, steam systems, heating/cooling systems, refrigeration, or process utilities requiring safe operation`],a:3}
+];
+
+const TOPICS = [
+  "Lubrication",
+  "Pumps and Compressors",
+  "Boiler Safety Devices",
+  "Plant (Boiler) Operation",
+  "Power Plant/Heating Plant Maintenance",
+  "Water Treatment",
+  "Prime Movers and Engines",
+  "Auxiliary Building Systems",
+  "Refrigeration",
+  "Heating, Ventilating and Air Conditioning",
+  "Heating and Cooling Systems",
+  "Types of Plants"
+];
+
+const LETTERS = ["A","B","C","D"];
+const PASS_PCT = 65;
+const STORAGE_KEY = "kvs_pe4b_state_v1";
+
+/* =========================================================
+   STATE
+   ========================================================= */
+const State = {
+  view: "welcome",     // welcome | test | results | review
+  mode: null,          // exam | topic | quick
+  feedback: "exam",    // instant | exam
+  questions: [],       // active question set (in order)
+  index: 0,            // current question index
+  answers: [],         // answers[i] = 0..3 or -1
+  marks: [],           // marks[i] = bool
+  startTs: 0,
+  endTs: 0,
+  // welcome screen UI state
+  ui: {
+    selectedMode: "exam",
+    selectedFeedback: "exam",
+    selectedTopics: new Set(TOPICS),
+    quickCount: 25,
+  },
+  // review filter
+  reviewFilter: "all",
+};
+
+function saveProgress() {
+  if (State.view !== "test") return;
+  try {
+    const data = {
+      mode: State.mode,
+      feedback: State.feedback,
+      qids: State.questions.map(q => q.i),
+      index: State.index,
+      answers: State.answers,
+      marks: State.marks,
+      startTs: State.startTs,
+    };
+    if (window.storage && window.storage.set) {
+      window.storage.set(STORAGE_KEY, JSON.stringify(data)).catch(()=>{});
+    }
+  } catch(e){}
+}
+async function loadProgress() {
+  if (!window.storage || !window.storage.get) return null;
+  try {
+    const r = await window.storage.get(STORAGE_KEY);
+    if (!r || !r.value) return null;
+    return JSON.parse(r.value);
+  } catch(e) { return null; }
+}
+async function clearProgress() {
+  if (!window.storage || !window.storage.delete) return;
+  try { await window.storage.delete(STORAGE_KEY); } catch(e){}
+}
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+function $(html) {
+  const t = document.createElement("template");
+  t.innerHTML = html.trim();
+  return t.content.firstChild;
+}
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function fmtTime(ms) {
+  if (ms < 0) ms = 0;
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const ss = s % 60;
+  if (h) return `${h}:${String(m).padStart(2,"0")}:${String(ss).padStart(2,"0")}`;
+  return `${m}:${String(ss).padStart(2,"0")}`;
+}
+function topicCount(topic) {
+  return QUESTIONS.filter(q => q.t === topic).length;
+}
+
+/* =========================================================
+   RENDER ROOT
+   ========================================================= */
+const root = document.getElementById("app");
+let timerInterval = null;
+
+function render() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  root.innerHTML = "";
+  root.appendChild(renderTopbar());
+  if (State.view === "welcome") root.appendChild(renderWelcome());
+  else if (State.view === "test") {
+    root.appendChild(renderTest());
+    timerInterval = setInterval(updateTimer, 1000);
+  }
+  else if (State.view === "results") root.appendChild(renderResults());
+  else if (State.view === "review") root.appendChild(renderReview());
+  root.appendChild(renderFooter());
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   TOPBAR
+   ========================================================= */
+function renderTopbar() {
+  const wrap = $(`
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">4B</div>
+        <div class="brand-text">
+          <h1>4th Class · Part B</h1>
+          <div class="sub">Power Engineer Practice</div>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <div><b>${QUESTIONS.length}</b> questions · <b>${TOPICS.length}</b> topics</div>
+        <div>Pass mark · <b>${PASS_PCT}%</b></div>
+      </div>
+    </div>
+  `);
+  return wrap;
+}
+
+/* =========================================================
+   WELCOME VIEW
+   ========================================================= */
+function renderWelcome() {
+  const wrap = document.createElement("div");
+
+  // Hero
+  const hero = $(`
+    <div class="hero panel-corner">
+      <div class="hero-tag">◆ Technical Safety BC · SOPEEC syllabus areas</div>
+      <h2 class="hero-title">Suit up.<br>Steam's <em>up.</em></h2>
+      <p class="hero-sub">A 150-question interactive practice exam covering every Part B topic — boilers, pumps, prime movers, refrigeration, water treatment, HVAC, and the rest of the plant. Pick your mode below and start drilling.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="v">150</div><div class="l">Questions</div></div>
+        <div class="hero-stat"><div class="v">12</div><div class="l">Topic Areas</div></div>
+        <div class="hero-stat"><div class="v">${PASS_PCT}<span style="font-size:0.6em">%</span></div><div class="l">Pass Mark</div></div>
+      </div>
+    </div>
+  `);
+  wrap.appendChild(hero);
+
+  // Resume banner — populated async
+  const resumeHolder = document.createElement("div");
+  wrap.appendChild(resumeHolder);
+  loadProgress().then(saved => {
+    if (!saved || !saved.qids || saved.qids.length === 0) return;
+    const answeredCount = saved.answers.filter(a => a >= 0).length;
+    if (answeredCount === 0 || answeredCount === saved.qids.length) return;
+    const banner = $(`
+      <div class="resume-banner">
+        <div class="info">⏵ <b>Resume in progress —</b> ${answeredCount} of ${saved.qids.length} answered (${saved.mode} mode)</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" data-act="discard">Discard</button>
+          <button class="btn btn-primary" data-act="resume">Resume</button>
+        </div>
+      </div>
+    `);
+    banner.querySelector('[data-act="resume"]').addEventListener("click", () => resumeFromSaved(saved));
+    banner.querySelector('[data-act="discard"]').addEventListener("click", async () => {
+      await clearProgress();
+      banner.remove();
+    });
+    resumeHolder.appendChild(banner);
+  });
+
+  // Mode selection
+  const modeLabel = $(`<div class="section-label">Step 01 · Choose your mode</div>`);
+  wrap.appendChild(modeLabel);
+
+  const modes = [
+    { id: "exam",  num: "01 · FULL EXAM",     ttl: "Full Practice Exam", desc: "All 150 questions, randomized order. Best preparation for the real thing.", meta: "150 questions · ~75 minutes" },
+    { id: "topic", num: "02 · TOPIC DRILL",   ttl: "Practice by Topic",  desc: "Pick the areas you want to focus on. Great for shoring up weak spots.", meta: "Custom · choose topics below" },
+    { id: "quick", num: "03 · QUICK QUIZ",    ttl: "Quick Quiz",         desc: "Random short set across all topics. Squeeze in study sessions anywhere.", meta: "25 / 50 / 75 questions" },
+  ];
+  const modeGrid = document.createElement("div");
+  modeGrid.className = "mode-grid";
+  modes.forEach(m => {
+    const card = document.createElement("button");
+    card.className = "mode-card" + (State.ui.selectedMode === m.id ? " active" : "");
+    card.dataset.mode = m.id;
+    card.innerHTML = `
+      <div class="num">${esc(m.num)}</div>
+      <div class="ttl">${esc(m.ttl)}</div>
+      <div class="desc">${esc(m.desc)}</div>
+      <div class="meta">${esc(m.meta)}</div>
+    `;
+    card.addEventListener("click", () => {
+      State.ui.selectedMode = m.id;
+      render();
+    });
+    modeGrid.appendChild(card);
+  });
+  wrap.appendChild(modeGrid);
+
+  // Topic picker (only if topic mode)
+  if (State.ui.selectedMode === "topic") {
+    const lbl = $(`<div class="section-label">Step 02 · Pick your topics</div>`);
+    wrap.appendChild(lbl);
+    const grid = document.createElement("div");
+    grid.className = "topic-grid";
+    TOPICS.forEach(t => {
+      const on = State.ui.selectedTopics.has(t);
+      const cell = document.createElement("button");
+      cell.className = "topic-pick" + (on ? " on" : "");
+      cell.innerHTML = `<span class="name">${esc(t)}</span><span class="cnt">${topicCount(t)} Q</span>`;
+      cell.addEventListener("click", () => {
+        if (State.ui.selectedTopics.has(t)) State.ui.selectedTopics.delete(t);
+        else State.ui.selectedTopics.add(t);
+        render();
+      });
+      grid.appendChild(cell);
+    });
+    wrap.appendChild(grid);
+    const actions = $(`<div class="topic-actions"></div>`);
+    const allBtn = $(`<button class="btn btn-ghost">Select All</button>`);
+    allBtn.addEventListener("click", () => { State.ui.selectedTopics = new Set(TOPICS); render(); });
+    const noneBtn = $(`<button class="btn btn-ghost">Clear</button>`);
+    noneBtn.addEventListener("click", () => { State.ui.selectedTopics = new Set(); render(); });
+    actions.appendChild(allBtn); actions.appendChild(noneBtn);
+    wrap.appendChild(actions);
+  }
+
+  // Quick count picker
+  if (State.ui.selectedMode === "quick") {
+    const lbl = $(`<div class="section-label">Step 02 · How many questions?</div>`);
+    wrap.appendChild(lbl);
+    const row = document.createElement("div");
+    row.className = "toggle-row";
+    [25, 50, 75].forEach(n => {
+      const cell = document.createElement("button");
+      cell.className = "toggle-cell" + (State.ui.quickCount === n ? " active" : "");
+      cell.innerHTML = `<div class="lbl">Quick Set</div><div class="val">${n} Questions</div>`;
+      cell.addEventListener("click", () => { State.ui.quickCount = n; render(); });
+      row.appendChild(cell);
+    });
+    wrap.appendChild(row);
+  }
+
+  // Feedback mode
+  const fbLbl = $(`<div class="section-label">Step ${State.ui.selectedMode === "exam" ? "02" : "03"} · Feedback style</div>`);
+  wrap.appendChild(fbLbl);
+  const fbRow = document.createElement("div");
+  fbRow.className = "toggle-row";
+  const fbModes = [
+    { id: "instant", lbl: "STUDY MODE",  val: "Instant Feedback" },
+    { id: "exam",    lbl: "EXAM MODE",   val: "Score at the End" }
+  ];
+  fbModes.forEach(f => {
+    const cell = document.createElement("button");
+    cell.className = "toggle-cell" + (State.ui.selectedFeedback === f.id ? " active" : "");
+    cell.innerHTML = `<div class="lbl">${esc(f.lbl)}</div><div class="val">${esc(f.val)}</div>`;
+    cell.addEventListener("click", () => { State.ui.selectedFeedback = f.id; render(); });
+    fbRow.appendChild(cell);
+  });
+  wrap.appendChild(fbRow);
+
+  // Start button
+  const startRow = document.createElement("div");
+  startRow.className = "start-row";
+  const startBtn = $(`<button class="btn btn-primary">▶ Start Test</button>`);
+  let canStart = true;
+  if (State.ui.selectedMode === "topic" && State.ui.selectedTopics.size === 0) canStart = false;
+  if (!canStart) startBtn.setAttribute("disabled", "true");
+  startBtn.addEventListener("click", () => beginTest());
+  startRow.appendChild(startBtn);
+  wrap.appendChild(startRow);
+
+  return wrap;
+}
+
+/* =========================================================
+   START / RESUME LOGIC
+   ========================================================= */
+function beginTest() {
+  let pool = [];
+  const mode = State.ui.selectedMode;
+  if (mode === "exam") {
+    pool = shuffle(QUESTIONS);
+  } else if (mode === "topic") {
+    pool = shuffle(QUESTIONS.filter(q => State.ui.selectedTopics.has(q.t)));
+  } else { // quick
+    pool = shuffle(QUESTIONS).slice(0, State.ui.quickCount);
+  }
+  if (pool.length === 0) return;
+  State.mode = mode;
+  State.feedback = State.ui.selectedFeedback;
+  State.questions = pool;
+  State.index = 0;
+  State.answers = new Array(pool.length).fill(-1);
+  State.marks = new Array(pool.length).fill(false);
+  State.startTs = Date.now();
+  State.endTs = 0;
+  State.view = "test";
+  render();
+  saveProgress();
+}
+
+function resumeFromSaved(saved) {
+  // Rebuild question array from ids
+  const map = new Map(QUESTIONS.map(q => [q.i, q]));
+  const qs = saved.qids.map(id => map.get(id)).filter(Boolean);
+  if (qs.length === 0) return;
+  State.mode = saved.mode || "exam";
+  State.feedback = saved.feedback || "exam";
+  State.questions = qs;
+  State.answers = saved.answers && saved.answers.length === qs.length ? saved.answers : new Array(qs.length).fill(-1);
+  State.marks = saved.marks && saved.marks.length === qs.length ? saved.marks : new Array(qs.length).fill(false);
+  State.index = Math.max(0, Math.min(saved.index || 0, qs.length - 1));
+  State.startTs = saved.startTs || Date.now();
+  State.endTs = 0;
+  State.view = "test";
+  render();
+}
+
+/* =========================================================
+   TEST VIEW
+   ========================================================= */
+function updateTimer() {
+  const t = document.getElementById("tm");
+  if (!t) return;
+  t.textContent = fmtTime(Date.now() - State.startTs);
+}
+
+function renderTest() {
+  const wrap = document.createElement("div");
+  const i = State.index;
+  const q = State.questions[i];
+  const total = State.questions.length;
+  const answered = State.answers[i];
+  const isLast = i === total - 1;
+  const showFeedback = State.feedback === "instant" && answered >= 0;
+
+  // Header
+  const head = $(`
+    <div class="test-head">
+      <div class="test-head-left">
+        <div class="qcounter">${String(i + 1).padStart(2, "0")}<span class="of"> / ${total}</span></div>
+        <div class="topic-tag">${esc(q.t)}</div>
+      </div>
+      <div class="test-head-right">
+        <span class="timer" id="tm">${fmtTime(Date.now() - State.startTs)}</span>
+        <button class="btn btn-ghost btn-danger" data-act="quit">Quit</button>
+      </div>
+    </div>
+  `);
+  head.querySelector('[data-act="quit"]').addEventListener("click", confirmQuit);
+  wrap.appendChild(head);
+
+  // Progress
+  const answeredCount = State.answers.filter(a => a >= 0).length;
+  const progress = $(`
+    <div class="progress-track">
+      <div class="progress-fill" style="width:${(answeredCount / total) * 100}%"></div>
+    </div>
+  `);
+  wrap.appendChild(progress);
+
+  // Question panel
+  const panel = $(`<div class="panel"></div>`);
+  const qText = $(`<div class="question-text">${esc(q.q)}</div>`);
+  panel.appendChild(qText);
+
+  const opts = document.createElement("div");
+  opts.className = "options";
+  q.o.forEach((text, idx) => {
+    const btn = document.createElement("button");
+    btn.className = "opt";
+    btn.dataset.idx = idx;
+    let extra = "";
+    if (showFeedback) {
+      btn.disabled = true;
+      if (idx === q.a) extra = " correct";
+      else if (idx === answered) extra = " wrong";
+    } else if (answered === idx) {
+      extra = " selected";
+    }
+    btn.className = "opt" + extra;
+    btn.innerHTML = `
+      <span class="opt-letter">${LETTERS[idx]}</span>
+      <span class="opt-text">${esc(text)}</span>
+    `;
+    btn.addEventListener("click", () => {
+      if (State.feedback === "instant" && answered >= 0) return; // locked
+      State.answers[i] = idx;
+      saveProgress();
+      render();
+    });
+    opts.appendChild(btn);
+  });
+  panel.appendChild(opts);
+
+  // Feedback line in instant mode
+  if (showFeedback) {
+    const correct = answered === q.a;
+    const fb = $(`
+      <div class="feedback ${correct ? "ok" : "ko"}">
+        <b>${correct ? "✓ CORRECT" : "✗ INCORRECT"}</b>
+        <span>${correct ? "Nicely done." : "The right answer is " + LETTERS[q.a] + " — " + esc(q.o[q.a])}</span>
+      </div>
+    `);
+    panel.appendChild(fb);
+  }
+  wrap.appendChild(panel);
+
+  // Foot controls
+  const foot = document.createElement("div");
+  foot.className = "test-foot";
+  const left = document.createElement("div");
+  left.className = "test-foot-left";
+  const prevBtn = $(`<button class="btn btn-ghost">← Prev</button>`);
+  if (i === 0) prevBtn.setAttribute("disabled", "true");
+  prevBtn.addEventListener("click", () => { State.index--; render(); });
+  left.appendChild(prevBtn);
+  const markBtn = $(`<button class="marker-btn ${State.marks[i] ? "on" : ""}">${State.marks[i] ? "★ Marked" : "☆ Mark for Review"}</button>`);
+  markBtn.addEventListener("click", () => { State.marks[i] = !State.marks[i]; saveProgress(); render(); });
+  left.appendChild(markBtn);
+
+  const right = document.createElement("div");
+  right.className = "test-foot-right";
+  if (isLast) {
+    const submitBtn = $(`<button class="btn btn-primary">Submit Test ✓</button>`);
+    submitBtn.addEventListener("click", confirmSubmit);
+    right.appendChild(submitBtn);
+  } else {
+    const nextBtn = $(`<button class="btn btn-primary">Next →</button>`);
+    nextBtn.addEventListener("click", () => { State.index++; render(); });
+    right.appendChild(nextBtn);
+  }
+
+  foot.appendChild(left);
+  foot.appendChild(right);
+  wrap.appendChild(foot);
+
+  // Question palette
+  const pal = $(`
+    <div class="palette">
+      <div class="palette-head">
+        <div class="palette-title">Question Map · ${answeredCount}/${total} answered</div>
+        <div class="palette-legend">
+          <span><i class="s-cur"></i>Current</span>
+          <span><i class="s-ans"></i>Answered</span>
+          <span><i class="s-mark"></i>Marked</span>
+        </div>
+      </div>
+    </div>
+  `);
+  const grid = document.createElement("div");
+  grid.className = "palette-grid";
+  for (let n = 0; n < total; n++) {
+    const cell = document.createElement("button");
+    let cls = "palette-cell";
+    if (n === i) cls += " current";
+    else if (State.marks[n]) cls += " marked";
+    else if (State.answers[n] >= 0) cls += " answered";
+    cell.className = cls;
+    cell.textContent = n + 1;
+    cell.addEventListener("click", () => { State.index = n; render(); });
+    grid.appendChild(cell);
+  }
+  pal.appendChild(grid);
+  wrap.appendChild(pal);
+
+  return wrap;
+}
+
+function confirmQuit() {
+  showModal({
+    title: "Quit current test?",
+    body: "Your progress will be saved so you can resume later from the welcome screen.",
+    primary: { label: "Save & Quit", action: () => {
+      saveProgress();
+      State.view = "welcome";
+      render();
+    }},
+    secondary: { label: "Keep Going", action: () => {} }
+  });
+}
+
+function confirmSubmit() {
+  const total = State.questions.length;
+  const unanswered = State.answers.filter(a => a < 0).length;
+  if (unanswered > 0) {
+    showModal({
+      title: "Submit anyway?",
+      body: `You have ${unanswered} unanswered question${unanswered > 1 ? "s" : ""}. They'll be marked as incorrect on your score.`,
+      primary: { label: "Submit", action: doSubmit },
+      secondary: { label: "Go Back", action: () => {} }
+    });
+  } else {
+    doSubmit();
+  }
+}
+
+function doSubmit() {
+  State.endTs = Date.now();
+  State.view = "results";
+  clearProgress();
+  render();
+}
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+function showModal({ title, body, primary, secondary }) {
+  const bg = $(`<div class="modal-bg"></div>`);
+  const m = $(`
+    <div class="modal panel-corner">
+      <h3>${esc(title)}</h3>
+      <p>${esc(body)}</p>
+      <div class="modal-actions"></div>
+    </div>
+  `);
+  const actions = m.querySelector(".modal-actions");
+  if (secondary) {
+    const b = $(`<button class="btn btn-ghost">${esc(secondary.label)}</button>`);
+    b.addEventListener("click", () => { bg.remove(); secondary.action(); });
+    actions.appendChild(b);
+  }
+  if (primary) {
+    const b = $(`<button class="btn btn-primary">${esc(primary.label)}</button>`);
+    b.addEventListener("click", () => { bg.remove(); primary.action(); });
+    actions.appendChild(b);
+  }
+  bg.appendChild(m);
+  bg.addEventListener("click", e => { if (e.target === bg) bg.remove(); });
+  document.body.appendChild(bg);
+}
+
+/* =========================================================
+   RESULTS VIEW
+   ========================================================= */
+function renderResults() {
+  const wrap = document.createElement("div");
+  const total = State.questions.length;
+  let correct = 0;
+  State.questions.forEach((q, i) => { if (State.answers[i] === q.a) correct++; });
+  const wrong = State.answers.filter((a, i) => a >= 0 && a !== State.questions[i].a).length;
+  const skipped = State.answers.filter(a => a < 0).length;
+  const pct = Math.round((correct / total) * 100);
+  const passed = pct >= PASS_PCT;
+  const elapsed = (State.endTs || Date.now()) - State.startTs;
+
+  // Topic breakdown
+  const byTopic = {};
+  State.questions.forEach((q, i) => {
+    if (!byTopic[q.t]) byTopic[q.t] = { c: 0, t: 0 };
+    byTopic[q.t].t++;
+    if (State.answers[i] === q.a) byTopic[q.t].c++;
+  });
+
+  const hero = $(`
+    <div class="results-hero panel-corner">
+      <div class="stamp"><span class="dot"></span> Inspection Report · ${new Date().toISOString().slice(0,10)}</div>
+      <div class="score-big display-h ${passed ? "pass" : "fail"}">${pct}<span class="pct">%</span></div>
+      <div class="score-verdict ${passed ? "pass" : "fail"}">${passed ? "● Pass · Above Threshold" : "● Below Pass Threshold"}</div>
+      <div class="score-detail">
+        <div class="cell"><div class="v">${correct}/${total}</div><div class="l">Correct</div></div>
+        <div class="cell"><div class="v">${wrong}</div><div class="l">Incorrect</div></div>
+        <div class="cell"><div class="v">${skipped}</div><div class="l">Skipped</div></div>
+        <div class="cell"><div class="v">${fmtTime(elapsed)}</div><div class="l">Time</div></div>
+      </div>
+    </div>
+  `);
+  wrap.appendChild(hero);
+
+  // Topic breakdown
+  const topicWrap = $(`
+    <div class="topic-results">
+      <h3>Performance by Topic</h3>
+    </div>
+  `);
+  const ordered = TOPICS.filter(t => byTopic[t]);
+  ordered.forEach(t => {
+    const { c, t: tt } = byTopic[t];
+    const p = Math.round((c / tt) * 100);
+    const row = $(`
+      <div class="topic-row">
+        <div class="name">${esc(t)}</div>
+        <div><span class="pct">${p}%</span><span class="frac">(${c}/${tt})</span></div>
+        <div class="bar-wrap"><div class="bar-fill" style="width:${p}%"></div></div>
+      </div>
+    `);
+    topicWrap.appendChild(row);
+  });
+  wrap.appendChild(topicWrap);
+
+  // Actions
+  const actions = document.createElement("div");
+  actions.className = "results-actions";
+  const reviewBtn = $(`<button class="btn btn-primary">Review Answers</button>`);
+  reviewBtn.addEventListener("click", () => { State.view = "review"; State.reviewFilter = "all"; render(); });
+  actions.appendChild(reviewBtn);
+  const newBtn = $(`<button class="btn">New Test</button>`);
+  newBtn.addEventListener("click", () => { State.view = "welcome"; render(); });
+  actions.appendChild(newBtn);
+  const retakeBtn = $(`<button class="btn btn-ghost">Retake This Set</button>`);
+  retakeBtn.addEventListener("click", () => {
+    // Re-shuffle the same pool of questions
+    const same = State.questions.slice();
+    State.questions = shuffle(same);
+    State.answers = new Array(same.length).fill(-1);
+    State.marks = new Array(same.length).fill(false);
+    State.index = 0;
+    State.startTs = Date.now();
+    State.endTs = 0;
+    State.view = "test";
+    render();
+  });
+  actions.appendChild(retakeBtn);
+  wrap.appendChild(actions);
+
+  return wrap;
+}
+
+/* =========================================================
+   REVIEW VIEW
+   ========================================================= */
+function renderReview() {
+  const wrap = document.createElement("div");
+
+  const head = $(`
+    <div class="test-head">
+      <div class="test-head-left">
+        <div class="qcounter">REVIEW</div>
+      </div>
+      <div class="test-head-right">
+        <button class="btn btn-ghost" data-act="back">← Results</button>
+      </div>
+    </div>
+  `);
+  head.querySelector('[data-act="back"]').addEventListener("click", () => { State.view = "results"; render(); });
+  wrap.appendChild(head);
+
+  // Filters
+  const filters = document.createElement("div");
+  filters.className = "review-filters";
+  const total = State.questions.length;
+  const wrongCount = State.questions.reduce((acc, q, i) => acc + (State.answers[i] >= 0 && State.answers[i] !== q.a ? 1 : 0), 0);
+  const skippedCount = State.answers.filter(a => a < 0).length;
+  const correctCount = total - wrongCount - skippedCount;
+  const fOpts = [
+    { id: "all",     lbl: `All · ${total}` },
+    { id: "wrong",   lbl: `Incorrect · ${wrongCount}` },
+    { id: "skipped", lbl: `Skipped · ${skippedCount}` },
+    { id: "right",   lbl: `Correct · ${correctCount}` },
+  ];
+  fOpts.forEach(f => {
+    const p = $(`<button class="filter-pill ${State.reviewFilter === f.id ? "on" : ""}">${esc(f.lbl)}</button>`);
+    p.addEventListener("click", () => { State.reviewFilter = f.id; render(); });
+    filters.appendChild(p);
+  });
+  wrap.appendChild(filters);
+
+  // Questions
+  let any = false;
+  State.questions.forEach((q, i) => {
+    const ans = State.answers[i];
+    const isCorrect = ans === q.a;
+    const isSkipped = ans < 0;
+    let kind = isSkipped ? "skipped" : (isCorrect ? "right" : "wrong");
+    if (State.reviewFilter !== "all" && State.reviewFilter !== kind) return;
+    any = true;
+    const card = document.createElement("div");
+    card.className = "review-card " + kind;
+    const verdictText = isSkipped ? "Skipped" : (isCorrect ? "Correct" : "Incorrect");
+    card.innerHTML = `
+      <div class="review-head">
+        <span class="num">Q${String(i + 1).padStart(2, "0")}</span>
+        <span>·</span>
+        <span>${esc(q.t)}</span>
+        <span>·</span>
+        <span class="verdict ${kind}">${verdictText}</span>
+      </div>
+      <div class="review-q">${esc(q.q)}</div>
+    `;
+    q.o.forEach((text, idx) => {
+      let cls = "review-opt";
+      let tag = "";
+      if (idx === q.a && idx === ans) { cls += " you-right"; tag = "Your answer · Correct"; }
+      else if (idx === q.a) { cls += " correct"; tag = "Correct answer"; }
+      else if (idx === ans) { cls += " you-wrong"; tag = "Your answer"; }
+      const op = document.createElement("div");
+      op.className = cls;
+      op.innerHTML = `
+        <span class="review-opt-letter">${LETTERS[idx]}</span>
+        <span class="review-opt-text">${esc(text)}</span>
+        ${tag ? `<span class="review-opt-tag">${esc(tag)}</span>` : ""}
+      `;
+      card.appendChild(op);
+    });
+    wrap.appendChild(card);
+  });
+  if (!any) {
+    wrap.appendChild($(`
+      <div class="empty-state">
+        <div class="display-h">Nothing here.</div>
+        <div>No questions match the current filter.</div>
+      </div>
+    `));
+  }
+  return wrap;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+function renderFooter() {
+  return $(`
+    <div class="footer">
+      Original study material — not affiliated with Technical Safety BC.<br>
+      Always verify the current syllabus and permitted materials before writing the real exam.
+    </div>
+  `);
+}
+
+/* =========================================================
+   INIT
+   ========================================================= */
+render();
+
+// Keyboard shortcuts during test
+document.addEventListener("keydown", e => {
+  if (State.view !== "test") return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  const i = State.index;
+  const q = State.questions[i];
+  if (["1","2","3","4","a","A","b","B","c","C","d","D"].includes(e.key)) {
+    let idx;
+    if ("1234".includes(e.key)) idx = parseInt(e.key) - 1;
+    else idx = "abcdABCD".indexOf(e.key) % 4;
+    if (State.feedback === "instant" && State.answers[i] >= 0) return;
+    State.answers[i] = idx;
+    saveProgress();
+    render();
+  } else if (e.key === "ArrowRight" || e.key === "Enter") {
+    if (i < State.questions.length - 1) { State.index++; render(); }
+  } else if (e.key === "ArrowLeft") {
+    if (i > 0) { State.index--; render(); }
+  } else if (e.key === "m" || e.key === "M") {
+    State.marks[i] = !State.marks[i]; saveProgress(); render();
+  }
+});
+</script>
+</body>
+</html>
